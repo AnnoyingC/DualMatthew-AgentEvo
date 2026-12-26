@@ -4,9 +4,9 @@
 [![Backbone: Llama-2-7B-Chat](https://img.shields.io/badge/Backbone-Llama--2--7B--Chat%20%2B%20LoRA%20(0.59%25)-6B50A1.svg)](#experimental-setup)
 [![Hardware: 8x Kunlunxin P800](https://img.shields.io/badge/Hardware-8%C3%97%20Kunlunxin%20P800%20XPU-2F7D5B.svg)](#kunlunxin-p800-xpu-engineering)
 [![Environments: WebShop | BabyAI | TextCraft](https://img.shields.io/badge/AgentGym-WebShop%20%7C%20BabyAI%20%7C%20TextCraft-C88E2B.svg)](#main-results)
-[![Checkpoints: GitHub Release v1.0](https://img.shields.io/badge/LoRA%20Weights-Release%20v1.0-B84A39.svg)](#lora-checkpoints)
+[![Results: 4/4 Tracks Won at Iter 4](https://img.shields.io/badge/Results-4%2F4%20Tracks%20Won%20at%20Iter%204-B84A39.svg)](#main-results)
 
-> **Official code, verified official AgentEval datasets/summaries, figures, and trained LoRA checkpoints for:**
+> **Official code, verified official AgentEval summaries, and publication figures for:**
 > ***Breaking the Dual Matthew Effect in Multi-Task Agent Evolution: Adaptive Hard-Example Rescue & Calibrated On-Policy Self-DPO***
 
 ---
@@ -170,17 +170,17 @@ python3 scripts/generate_figures.py
 
 ---
 
-## LoRA Checkpoints
+## LoRA Checkpoints & Reproducibility
 
-Trained LoRA adapters (`Llama-2-7b-chat-hf`, `r=16, alpha=32`, PEFT `safetensors` format, ~76 MB each in FP16 lossless inference weights / ~153 MB FP32) are published in **[GitHub Release `v1.0`](https://github.com/AnnoyingC/DualMatthew-AgentEvo/releases/tag/v1.0)**:
+Each trained PEFT LoRA adapter (`Llama-2-7b-chat-hf`, `r=16, alpha=32`, 39.98M = **0.59%** trainable parameters) is `153 MB` in FP32 (`~69 MB` gzipped in FP16 `safetensors`, `~346 MB` total for all 5 final checkpoints). To keep `git clone` lightweight (~1.2 MB), binary weight archives are kept outside git history; the verified checkpoint manifest (SHA-256) and loading snippet are listed below:
 
-| Checkpoint Archive | Track & Iteration | Official AgentEval Score | Key Highlight |
-| :--- | :--- | :---: | :--- |
-| `webshop_ours_v2_iter4.tar.gz` | WebShop Single-Task (`Iter 4`) | **61.00%** (`122/200`) / AvgR `79.16%` | `+5.00 pp` vs B0 Iter 4, monotonic 4 rounds |
-| `textcraft_adaptive_iter4.tar.gz` | TextCraft Single-Task (`Iter 4`) | **45.00%** (`45/100`) | `+8.00 pp` vs B0 Iter 4, `+7.00 pp` vs B0 peak |
-| `babyai_online_iter4.tar.gz` | BabyAI Online (`Iter 4`) | **82.22%** (`74/90`) / AvgR `77.60%` | `+1.11 pp` vs B0 Iter 4, `−11.2 pp` invalid acts |
-| `mt_ours_iter2_peak.tar.gz` | Unified 3-Env Multi-Task (`Iter 2 ★`) | **64.46% Macro** (`240/390`) | All-time peak (`WS 55.5% / BA 88.9% / TC 49.0%`) |
-| `mt_ours_iter4_final.tar.gz` | Unified 3-Env Multi-Task (`Iter 4`) | **63.09% Macro** (`238/390`) | Breaks WS freeze (`57.5%`, `+8` tasks), BA inv `6.36%` |
+| Checkpoint Archive | Track & Iteration | Official AgentEval Score | Size (FP16 `.tar.gz`) | SHA-256 (first 16) |
+| :--- | :--- | :---: | :---: | :--- |
+| `webshop_ours_v2_iter4.tar.gz` | WebShop Single-Task (`Iter 4`) | **61.00%** (`122/200`) / AvgR `79.16%` | 69.4 MB | `5544c5cfa1ada356` |
+| `textcraft_adaptive_iter4.tar.gz` | TextCraft Single-Task (`Iter 4`) | **45.00%** (`45/100`) | 68.7 MB | `38295869d0b242b2` |
+| `babyai_online_iter4.tar.gz` | BabyAI Online (`Iter 4`) | **82.22%** (`74/90`) / AvgR `77.60%` | 69.2 MB | `520c12d17eded1e3` |
+| `mt_ours_iter2_peak.tar.gz` | Unified 3-Env Multi-Task (`Iter 2 ★`) | **64.46% Macro** (`240/390`) | 69.6 MB | `9ab7b1656534ca47` |
+| `mt_ours_iter4_final.tar.gz` | Unified 3-Env Multi-Task (`Iter 4`) | **63.09% Macro** (`238/390`) | 69.6 MB | `c3810e4373131ce9` |
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
