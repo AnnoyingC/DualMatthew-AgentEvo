@@ -1,0 +1,7 @@
+stage,completed,success_count,success_rate_pct,avg_reward_pct,avg_rounds,invalid_action_rate_pct,max_rounds_rate_pct,env_error_count,wall_min
+E0,200,0,0.0,0.42,6.47,0.0,25.5,0,22.47
+BC,200,105,52.5,76.24,4.98,0.0,0.0,0,8.15
+Iter1,200,113,56.5,78.43,4.98,0.0,0.0,0,8.74
+Iter2,200,118,59.0,79.48,5.01,0.0,0.0,0,1.86
+Iter3,200,118,59.0,79.62,5.02,0.0,0.0,0,7.68
+Iter4,200,112,56.0,78.11,4.98,0.0,0.0,0,7.99

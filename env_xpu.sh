@@ -1,0 +1,12 @@
+export AGENTGYM_ROOT=/data/AC2/AgentGym
+export CONDA_PREFIX=/data/AC2/miniconda3/envs/agentgym-xpu
+export CONDARC=/data/AC2/.condarc
+export PATH="$CONDA_PREFIX/bin:/data/AC2/miniconda3/bin:/usr/local/xpu/bin:$PATH"
+export LD_LIBRARY_PATH="$CONDA_PREFIX/xcudart/lib:$CONDA_PREFIX/lib/python3.10/site-packages/torch_xmlir:/usr/local/xpu/so:${LD_LIBRARY_PATH:-}"
+export CUDART_DUMMY_REGISTER=1
+export HF_ENDPOINT=https://hf-mirror.com
+export HF_HOME=/data/AC2/AgentGym/.cache/hf
+export HF_HUB_CACHE=/data/AC2/AgentGym/.cache/hf/hub
+export PIP_CACHE_DIR=/data/AC2/AgentGym/.cache/pip
+export TMPDIR=/data/AC2/AgentGym/.tmp
+export WANDB_MODE=offline
